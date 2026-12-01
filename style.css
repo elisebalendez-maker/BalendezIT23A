@@ -1,5 +1,6 @@
 
-*{
+/* GENERAL RESET */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -13,6 +14,7 @@ body {
     line-height: 1.6;
 }
 
+/* HEADER */
 header {
     background-color: #263A32;
     color: #F5F1E9;
@@ -27,24 +29,26 @@ header h1 {
     letter-spacing: 2px;
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
 nav a {
     color: #F5F1E9;
     text-decoration: none;
-    margin-left: 20px;
+    transition: 0.3s;
 }
 
 nav a:hover {
     color: #C6A77B;
 }
 
+/* GENERAL SECTIONS */
 section {
     padding: 80px 50px;
     text-align: center;
-}
-
-#home {
-    background-color: #E8E0D2;
-    padding: 130px 20px;
 }
 
 section h2 {
@@ -57,17 +61,17 @@ section p {
     font-size: 17px;
 }
 
-footer {
-    background-color: #263A32;
-    color: #F5F1E9;
-    text-align: center;
-    padding: 20px;
-}
 .intro {
     letter-spacing: 4px;
     font-size: 13px;
     color: #967B58;
     margin-bottom: 20px;
+}
+
+/* HOME */
+#home {
+    background-color: #E8E0D2;
+    padding: 130px 20px;
 }
 
 #home h2 {
@@ -93,16 +97,76 @@ footer {
 .btn:hover {
     background-color: #967B58;
 }
+
+/* ABOUT ME */
 #about {
     background-color: #F5F1E9;
 }
 
-.about-text {
-    max-width: 750px;
-    margin: 0 auto;
+.about-toggle {
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+    user-select: none;
+}
+
+.about-toggle:hover {
+    color: #967B58;
+}
+
+.about-toggle span {
+    font-size: 20px;
+    margin-left: 10px;
+}
+
+/* HIDDEN BIOGRAPHY */
+.about-content {
+    display: none;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: #E8E0D2;
+    border-radius: 12px;
     line-height: 1.9;
+    text-align: justify;
+}
+
+.about-content h3 {
+    color: #263A32;
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.about-content p {
+    margin-bottom: 18px;
     color: #5D665F;
 }
+
+/* ABOUT ME PHOTO GALLERY */
+.about-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.about-gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(38, 58, 50, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-gallery img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(38, 58, 50, 0.2);
+}
+
+/* SKILLS */
 #skills {
     background-color: #E8E0D2;
 }
@@ -129,6 +193,8 @@ footer {
     background-color: #967B58;
     transform: translateY(-5px);
 }
+
+/* PROJECTS */
 #projects {
     background-color: #F5F1E9;
 }
@@ -169,15 +235,8 @@ footer {
     font-size: 13px;
     color: #967B58;
 }
-#contact {
-    background-color: #E8E0D2;
-}
 
-.contact-text {
-    max-width: 550px;
-    margin: 0 auto 25px;
-    color: #5D665F;
-}
+/* CONTACT */
 #contact {
     background-color: #E8E0D2;
 }
@@ -193,6 +252,7 @@ footer {
     font-size: 16px;
     margin-top: 15px;
 }
+
 .github {
     margin-top: 10px;
     color: #263A32;
@@ -206,6 +266,20 @@ footer {
 .github a:hover {
     text-decoration: underline;
 }
+
+/* FOOTER */
+footer {
+    background-color: #263A32;
+    color: #F5F1E9;
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* TABLET RESPONSIVE */
 @media (max-width: 768px) {
 
     header {
@@ -215,22 +289,24 @@ footer {
     }
 
     nav {
-        display: flex;
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
-    }
-
-    nav a {
-        margin-left: 0;
+        gap: 15px;
     }
 
     section {
-        padding: 60px 20px;
+        padding: 60px 25px;
     }
 
     #home h2 {
-        font-size: 38px;
+        font-size: 40px;
+    }
+
+    .about-content {
+        padding: 25px;
+    }
+
+    .about-gallery img {
+        height: 220px;
     }
 
     .projects-container {
@@ -241,5 +317,59 @@ footer {
     .project-card {
         width: 100%;
         max-width: 350px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 50px 18px;
+    }
+
+    #home {
+        padding: 100px 20px;
+    }
+
+    #home h2 {
+        font-size: 32px;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
+
+    .about-content {
+        padding: 18px;
+    }
+
+    .about-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-gallery img {
+        height: 300px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+    }
+
+    .skill {
+        padding: 12px 20px;
+        font-size: 14px;
     }
 }
